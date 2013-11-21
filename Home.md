@@ -37,7 +37,7 @@ Third, verify the image
 
 ```bash
 scp user@stable.example.com:/data/broken.example.com/sda.check root@broken.example.com:.
-ssh root@broken.example.com 'apt-get install build-essential git && git clone https://github.com/hilbix/ddrescue-verify && cd ddrescue-verify && git submodule update --init && make && ./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
+ssh root@broken.example.com 'apt-get install build-essential git; git clone https://github.com/hilbix/ddrescue-verify; cd ddrescue-verify && git submodule update --init && make && ./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
 ```
 
 In `sda.check` there are only parts present with a checksum, which were listed a success in `sda.log`.  So no defective parts of the drive are touched.
