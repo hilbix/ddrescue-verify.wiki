@@ -12,3 +12,4 @@ Some issues while developing:
   * Implement two different margins for start and end.
 * Output all options at the starting comment.
   * Perhaps add the date, and some other easy to gather forensic, like hostname etc. too.
+* Remove progress monitor (output a NL) if ready.
