@@ -1,3 +1,11 @@
+WARNING! ALPHA CODE
+===================
+
+This currently is under development.  Perhaps have a look into [TODO](TODO)
+
+Purpose
+=======
+
 This tool was created after observing, that some faulty hardware introduced data errors into the image taken by `ddrescue`.  I don't think `ddrescue` was the culprit, but the hardware problems which did not allow to all data beeing transferred correctly to the other side using `sshfs`.
 
 Example:
