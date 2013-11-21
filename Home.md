@@ -17,7 +17,7 @@ First, take the snapshot
 For example by transferring the data from "broken@ to "stable":
 
 ```bash
-ssh root@broken.example.com 'cd /; umount /mnt; sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt && yes Q | ddrescue /dev/sda sda.img sda.log'
+ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt || { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt && yes Q | ddrescue /dev/sda sda.img sda.log; }'
 ```
 
 Repeat this, until the full image is taken when it breaks.  This can take hours, because it transfers data over the network, the machine may lock up (due to faulty hardware) and so on.
