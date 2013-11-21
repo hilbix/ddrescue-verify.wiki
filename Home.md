@@ -35,7 +35,7 @@ ssh root@stable.example.com 'cd /data/broken.example.com && ddrescue-verify sda.
 Third, verify the image
 -----------------------
 
-``bash
+```bash
 scp root@stable.example.com:/data/broken.example.com/sda.check root@broken.example.com:.
 ssh root@broken.example.com 'apt-get install build-essential git && git clone https://github.com/hilbix/ddrescue-verify && cd ddrescue-verify && git submodule update --init && make && ./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
 ```
