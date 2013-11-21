@@ -1,7 +1,7 @@
 WARNING! ALPHA CODE
 ===================
 
-This currently is under development.  Perhaps have a look into [TODO](TODO)
+This currently is under development.  Perhaps have a look into [TODO](https://github.com/hilbix/ddrescue-verify/wiki/TODO)
 
 Purpose
 =======
