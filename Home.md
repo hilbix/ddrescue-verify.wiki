@@ -1,7 +1,9 @@
 WARNING! BETA CODE
 ==================
 
-This currently is under development.  Perhaps have a look into [TODO](https://github.com/hilbix/ddrescue-verify/wiki/TODO)
+This currently still is under development.  Perhaps have a look into [TODO](https://github.com/hilbix/ddrescue-verify/wiki/TODO)
+
+However besides from some quirks and presentation bugs, it works as shown below.
 
 Purpose
 =======
