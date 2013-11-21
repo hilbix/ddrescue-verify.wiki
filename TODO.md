@@ -10,3 +10,4 @@ Some issues while developing:
   * Shall rounding be applied before or after margins?  Probably before, too.
   * Implement two different margins for start and end.
 * Output all options at the starting comment.
+  * Perhaps add the date, and some other forensic, too.
