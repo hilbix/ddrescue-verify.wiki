@@ -10,6 +10,14 @@ Purpose
 
 This tool was created after observing, that some faulty hardware introduced data errors into the image taken by `ddrescue`.  I don't think `ddrescue` was the culprit, but the hardware problems which did not allow to all data beeing transferred correctly to the other side using `sshfs`.
 
+Notes
+-----
+
+- **Important:** This tools, by default, skips blocks of sectors which are *smaller than 64 KB*.  If you want to check smaller (successfully read) blocks, too, then use option `-s 4K` or similar.  `-s0` disables skipping entirely, note that everything below the blocksize of your drive probably does the same.
+
+- Option `-m 1M` is the default.  This means, there is one checksum generated for each `1 MiB` block of data seen.  This usually is a good value.  However if you have too few bandwidth, you can reduce the amount of data to read, however this increases the size of the check data.  With `1 MiB` you get around `6 MiB` of verify-checksums per `100 GiB` of image.  Note that it does not make much sense to reduce `-m` below the blocksize of your device.
+
+
 Example:
 ========
 
