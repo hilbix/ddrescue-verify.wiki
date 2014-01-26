@@ -17,10 +17,15 @@ Notes
 
 - Option `-m 1M` is the default.  This means, there is one checksum generated for each `1 MiB` block of data seen.  This usually is a good value.  However if you have too few bandwidth, you can reduce the amount of data to read, however this increases the size of the check data.  With `1 MiB` you get around `6 MiB` of verify-checksums per `100 GiB` of image.  Note that it does not make much sense to reduce `-m` below the blocksize of your device.
 
-- Following assumes that you are on your own workstation, the broken machine broken.example.com is booted into some rescue system accessible as root@broken.example.com, and there is some user@stable.example.com server nearby broken.example.com which can be directly reached.  If your workstation takes the role of stable.example.com and you are behind a firewall, then SSH tunnels are your friend.  This is beyond the scope of this document.
-
 Example:
 ========
+
+This example assumes:
+- You are on your own workstation, possibly behind a firewall.
+- The broken machine is booted into some rescue system and accessible as root@broken.example.com from your workstation.
+- You have some user@stable.example.com account on a server nearby broken.example.com.  This server is reachable from your workstation and broken.example.com
+- If your workstation takes the role of stable.example.com, then probably SSH tunnels are your friend.  This is beyond the scope of this document.
+
 
 First, create the image
 -----------------------
