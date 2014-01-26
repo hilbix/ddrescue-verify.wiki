@@ -27,7 +27,8 @@ First, create the image
 Transfer the data from "broken" to "stable":
 
 ```bash
-ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt || { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt && yes Q | ddrescue /dev/sda sda.img sda.log; }'
+ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt || { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt &&
+yes Q | ddrescue /dev/sda sda.img sda.log; }'
 ```
 
 Repeat this, until the full image is taken when it breaks.  This can take hours, because it transfers data over the network, the machine may lock up (due to faulty hardware) and so on.
@@ -47,7 +48,10 @@ Third, verify the image
 
 ```bash
 scp user@stable.example.com:/data/broken.example.com/sda.check root@broken.example.com:.
-ssh root@broken.example.com 'apt-get install build-essential git; git clone https://github.com/hilbix/ddrescue-verify; cd ddrescue-verify && git pull && git submodule update --init && make && ./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
+ssh root@broken.example.com 'apt-get install build-essential git;
+git clone https://github.com/hilbix/ddrescue-verify;
+cd ddrescue-verify && git pull && git submodule update --init && make &&
+./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
 ```
 
 In `sda.check` there are only parts present with a checksum, which were listed a success in `sda.log`.  So no defective parts of the drive are touched.
@@ -67,8 +71,10 @@ Fourth, pull the changes
 With the list of changes in `sda.verify` you can update the parts of the image which are different:
 
 ```bash
-scp sda.verify user@stable.example.com:/data/
-ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt || { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt && yes Q | ddrescue /dev/sda sda.img sda.verify; }'
+scp sda.verify root@broken.example.com:/data/
+ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt ||
+{ sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt &&
+yes Q | ddrescue /dev/sda sda.img sda.verify; }'
 ```
 
 This pulls the changes which are listed in `sda.verify` and updates the image.  Note that afterwards `sda.verify` is no more interesting, as some information of `sda.log` may be lost.  However `sda.log` is still around, so you will continue to use that.
