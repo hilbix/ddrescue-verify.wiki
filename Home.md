@@ -27,7 +27,8 @@ First, create the image
 Transfer the data from "broken" to "stable":
 
 ```bash
-ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt || { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt &&
+ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt ||
+{ sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt &&
 yes Q | ddrescue /dev/sda sda.img sda.log; }'
 ```
 
@@ -39,7 +40,8 @@ Second, create the verification hashes
 On the "stable" system create the hashes, such that it works more quickly transferring the checks:
 
 ```bash
-ssh user@stable.example.com 'cd /data/broken.example.com && ddrescue-verify sda.img sda.log > sda.check'
+ssh user@stable.example.com 'cd /data/broken.example.com &&
+ddrescue-verify sda.img sda.log > sda.check'
 ```
 
 
@@ -71,7 +73,8 @@ Fourth, pull the changes
 With the list of changes in `sda.verify` you can update the parts of the image which are different:
 
 ```bash
-scp sda.verify root@broken.example.com:/data/
+scp sda.verify user@stable.example.com:/data/broken.example.com/sda.verify
+scp sda.verify root@broken.example.com:.
 ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt ||
 { sshfs -C -o cache=no user@stable.example.com:/data/`hostname -f` /mnt && sleep 1 && cd /mnt &&
 yes Q | ddrescue /dev/sda sda.img sda.verify; }'
