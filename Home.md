@@ -78,7 +78,7 @@ There is option `-c 0xXXXXXXX' to restart the process from where it hung, but th
 
 If you are puzzled, where to find the value `0xXXXXXXX`, it is taken from `tail sda.verify`.  But this is not very satisfying today, as this value shows the last difference, not the last working position.  So you loose some effort.
 
-Note that I will not improve this until I need to use `ddrescue-verify` myself again.  If you like, you can update it and send me a pull request.  But please drop your copyright on this changes, else I cannot merge the changes back.
+> Note that I will not improve this until I need to use `ddrescue-verify` myself again.  If you like, you can update it and send me a pull request.  But please drop your copyright on this changes, else I cannot merge the changes back.
 
 
 Fourth, pull the changes
