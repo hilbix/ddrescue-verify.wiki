@@ -29,10 +29,28 @@ Pull the image using `sshcopydev`, see https://github.com/hilbix/sshcopydev
 
 Create a dummy ddrescue compatible logfile (sorry, this step is missing)
 
+> Following is untested, but it should work:
+>
+> Instead, with `Linux`, you can create dummy device using the
+>
+> `IMAGE=image dmsetup.sh DEVNAME`
+>
+> script of `sshcopydev` to create a clone of the remote drive, which also will keep the unreadable parts unreadable
+>
+> Now you can use `ddrescue` to create an `ddrescue` compatible log like with
+>
+> ddrescue /dev/mapper/DEVNAME /dev/null image.ddrescue.log
+>
+> (And yes, outch, this hurts, to write all data to `/dev/null`)
+
 ## Step 3
 
-Use `ddrescue-verify` to verify the image on the remote
+Use `ddrescue-verify` to verify the image on the remote.
+
+> Note that, at the time of writing, `sshcopydev` provides a verification hint in the file [`TODO.md`](https://github.com/hilbix/sshcopydev/blob/master/TODO.md)
 
 ## Step 4 (missing)
 
-Pull the differences
+Pull the differences, somehow
+
+> Well, no, sorry, I have no easy to follow recipe for this yet
