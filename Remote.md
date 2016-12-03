@@ -1,6 +1,9 @@
+> This is not ready today,but it hopefully is a pointer in the right direction.
+>
 > Sadly I have not yet found a way to support `ddrescue`.
-> However there is a way to pull the image and then use `ddrescue-verify` to verify the result
-> Note that I am working on this, so this is not ready, but it hopefully is a pointer in the right direction
+> However there is a way to pull the image and then use `ddrescue-verify` to verify the result.
+>
+> Note that I will improve this as soon as I need it.
 
 # Working with remotes
 
