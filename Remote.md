@@ -5,6 +5,9 @@
 >
 > Note that I will improve this as soon as I need it.
 
+This is not a complete solution yet.  Best would be to integrate some generic remote `dev` access driver into `ddrescue` and `ddrescue-verify`, such that you can provide your own remote driver for `ssh` and others.
+
+
 # Working with remotes
 
 Here is the situation:
@@ -17,9 +20,8 @@ Here is the situation:
 
 Here is how it works:
 
-- Boot the machine into some rescue system which offers `ssh` access
+- Boot the remote machine into some rescue system which offers `root` `ssh` access
 - That's enough to pull the image
-- You need remote shell access and a statically compiled `ddrescue-verify` to verify the image on the remote
 
 ## Step 1
 
@@ -47,7 +49,9 @@ Create a dummy ddrescue compatible logfile (sorry, this step is missing)
 
 Use `ddrescue-verify` to verify the image on the remote.
 
-> Note that, at the time of writing, `sshcopydev` provides a verification hint in the file [`TODO.md`](https://github.com/hilbix/sshcopydev/blob/master/TODO.md)
+You probably need a statically compiled `ddrescue-verify` version to run it on the remote.
+
+> Note that, at the time of writing, `sshcopydev` provides it's own verification hint in the file [`TODO.md`](https://github.com/hilbix/sshcopydev/blob/master/TODO.md)
 
 ## Step 4 (missing)
 
