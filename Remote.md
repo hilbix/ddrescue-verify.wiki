@@ -58,3 +58,7 @@ You probably need a statically compiled `ddrescue-verify` version to run it on t
 Pull the differences, somehow
 
 > Well, no, sorry, I have no easy to follow recipe for this yet
+
+# Note
+
+I have nothing to do with `ddrescue`.  I am only the author of `ddrescue-verify`.
