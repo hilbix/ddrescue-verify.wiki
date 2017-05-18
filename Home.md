@@ -13,9 +13,9 @@ This tool was created after observing, that some faulty hardware introduced data
 Notes
 -----
 
-- **Important:** This tools, by default, skips blocks of sectors which are *smaller than 64 KB*.  If you want to check smaller (successfully read) blocks, too, then use option `-s 4K` or similar.  `-s0` disables skipping entirely, note that everything below the blocksize of your drive probably does the same.
+- **Important:** This tool, by default, skips blocks of sectors which are *smaller than 64 KB*.  If you want to check smaller (successfully read) blocks, too, then use option `-s 4K` or similar.  `-s0` disables skipping entirely, note that everything below the blocksize of your drive probably does the same.
 
-- Option `-m 1M` is the default.  This means, there is one checksum generated for each `1 MiB` block of data seen.  This usually is a good value.  However if you have too few bandwidth, you can reduce the amount of data to read, however this increases the size of the check data.  With `1 MiB` you get around `6 MiB` of verify-checksums per `100 GiB` of image.  Note that it does not make much sense to reduce `-m` below the blocksize of your device.
+- Option `-m 1M` is the default.  This means, there is one checksum generated for each `1 MiB` block of data seen.  This usually is a good value.  However if you have too few bandwidth, you can reduce the amount of data to re-read, however this increases the size of the check data you have to transfer to the broken system.  With `1 MiB` you get around `6 MiB` of verify-checksums per `100 GiB` of image.  Note that it does not make much sense to reduce `-m` below the blocksize of your device.
 
 Example:
 ========
@@ -23,15 +23,15 @@ Example:
 This example assumes:
 - You are on your own workstation, possibly behind a firewall.
 - The broken machine is booted into some rescue system and accessible as root@broken.example.com from your workstation.
-- You have some user@stable.example.com account on a server nearby broken.example.com and can access this account from your workstation.
-- broken.example.com and stable.example.com can talk to each other directly (read: Use ssh to log in to each other), probably on a faster network connection than your workstation has.
-- If your workstation takes the role of stable.example.com, then probably SSH tunnels are your friend.  This is beyond the scope of this document.
+- You have some `user@stable.example.com` account on a server nearby `broken.example.com` and can access this account from your workstation.
+- `broken.example.com` and `stable.example.com` can talk to each other directly (read: Use `ssh` to log in to each other), probably on a faster network connection than your workstation has.
+- If your workstation takes the role of `stable.example.com`, then probably `ssh` tunnels are your friend.  This is beyond the scope of this document.
 
 
 First, create the image
 -----------------------
 
-Transfer the data from "broken" to "stable":
+Transfer the data from `broken` to `stable`:
 
 ```bash
 ssh root@broken.example.com 'cd /; umount /mnt; mountpoint /mnt ||
@@ -47,7 +47,7 @@ Note that this is nothing special, this is the normal approach you would go with
 Second, create the verification hashes
 --------------------------------------
 
-On the "stable" system create the hashes, such that it works more quickly transferring the checks:
+On the `stable` system create the hashes, such that it works more quickly transferring the checks:
 
 ```bash
 ssh user@stable.example.com 'cd /data/broken.example.com &&
@@ -65,14 +65,14 @@ scp user@stable.example.com:/data/broken.example.com/sda.check root@broken.examp
 ssh root@broken.example.com 'apt-get install build-essential git;
 git clone https://github.com/hilbix/ddrescue-verify;
 cd ddrescue-verify && git pull && git submodule update --init && make &&
-./ddrescue-verify -dui -/dev/sda ~/sda.check' > sda.verify
+./ddrescue-verify -dui /dev/sda ~/sda.check' > sda.verify
 ```
 
 In `sda.check` there are only parts present with a checksum, which were listed a success in `sda.log`.  So no defective parts of the drive are touched.
 
 If this hangs (because the machine is broken) then you need to restart the process.
 
-**Please note that restarting is work in progress.**
+**Please note that restarting is not yet implemented (sorry).**
 
 There is option `-c 0xXXXXXXX' to restart the process from where it hung, but this is not really what you want.  So this option needs improvement and will be changed in future.
 
